@@ -1,0 +1,20 @@
+{
+  "chapters": {
+    "title": "Chapters",
+    "available": "Available Chapters",
+    "loading": "Loading chapters...",
+    "noChapters": "No chapters available.",
+    "backendError": "Failed to load chapters. Make sure the backend is running at http://localhost:8000",
+    "readChapter": "Read Chapter",
+    "difficulty": "Difficulty",
+    "readTime": "Estimated Read Time",
+    "header": "Chapter Details",
+    "notFound": "Chapter not found",
+    "introduction": "Introduction to Robot Kinematics",
+    "introDescription": "Learn the fundamentals of robot motion and positioning",
+    "motionPlanning": "Motion Planning and Collision Avoidance",
+    "motionDescription": "Explore algorithms for safe robot movement",
+    "sensors": "Sensor Technology and Fusion",
+    "sensorsDescription": "Understanding sensors and data integration in robotics"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "control-systems-for-robotic-manipulators",
+  "title": "Control Systems for Robotic Manipulators",
+  "description": "Learning Objectives",
+  "source": "@site/docs/04-control-systems-for-robotic-manipulators.md",
+  "sourceDirName": ".",
+  "slug": "/control-systems-for-robotic-manipulators",
+  "permalink": "/chapters/control-systems-for-robotic-manipulators",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "title": "Control Systems for Robotic Manipulators",
+    "topic": "Control Systems",
+    "difficulty": "advanced",
+    "prerequisites": [
+      "Control Theory",
+      "Kinematics",
+      "Dynamics"
+    ],
+    "learning_objectives": [
+      "Design PID controllers for robot joints",
+      "Understand model predictive control",
+      "Apply Lyapunov stability analysis"
+    ],
+    "estimated_read_time": "15 minutes",
+    "keywords": [
+      "robotics",
+      "automation",
+      "control",
+      "AI"
+    ],
+    "content_types": [
+      "prose"
+    ],
+    "sources": [
+      "Ogata (2009)",
+      "LaValle (2006)",
+      "LaValle (2006)"
+    ],
+    "last_updated": "2025-12-16T11:09:00.791928",
+    "quality_score": 88
+  },
+  "sidebar": "tutorialSidebar",
+  "previous": {
+    "title": "Sensor Technology and Fusion",
+    "permalink": "/chapters/sensor-technology-and-fusion"
+  },
+  "next": {
+    "title": "Artificial Intelligence in Robotics",
+    "permalink": "/chapters/artificial-intelligence-in-robotics"
+  }
+}

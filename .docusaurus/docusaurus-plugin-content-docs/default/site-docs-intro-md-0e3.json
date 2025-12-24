@@ -1,0 +1,23 @@
+{
+  "id": "intro",
+  "title": "Introduction",
+  "description": "Welcome to the AI-Powered Robotics Textbook! This comprehensive resource is designed to help you learn robotics concepts from fundamentals to advanced topics, with AI-powered generation and multilingual support.",
+  "source": "@site/docs/intro.md",
+  "sourceDirName": ".",
+  "slug": "/intro",
+  "permalink": "/chapters/intro",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1,
+    "title": "Introduction"
+  },
+  "sidebar": "tutorialSidebar",
+  "next": {
+    "title": "Introduction to Robot Kinematics",
+    "permalink": "/chapters/introduction-to-robot-kinematics"
+  }
+}

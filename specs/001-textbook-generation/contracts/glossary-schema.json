@@ -1,0 +1,306 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Robotics Glossary Schema",
+  "description": "Schema for technical glossary supporting multilingual translation and chapter cross-references",
+  "type": "object",
+  "properties": {
+    "glossary_metadata": {
+      "type": "object",
+      "description": "Metadata about the glossary itself",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version (e.g., 1.0.0)"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "ur", "multilingual"],
+          "description": "Language(s) of glossary content"
+        },
+        "domain": {
+          "type": "string",
+          "description": "Subject domain (e.g., 'robotics', 'control_systems')"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp (ISO 8601)"
+        },
+        "total_entries": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of glossary entries"
+        }
+      },
+      "required": ["version", "language", "domain", "last_updated"]
+    },
+    "entries": {
+      "type": "array",
+      "description": "Array of glossary entries",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "description": "Single glossary entry for a technical term",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{3,50}$",
+            "description": "Unique identifier (lowercase alphanumeric + underscore)"
+          },
+          "term": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Primary term (English)"
+          },
+          "term_urdu": {
+            "type": "string",
+            "description": "Urdu translation of term (if applicable)"
+          },
+          "aliases": {
+            "type": "array",
+            "description": "Alternative names/abbreviations for the term",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "aliases_urdu": {
+            "type": "array",
+            "description": "Urdu aliases (if applicable)",
+            "items": {
+              "type": "string"
+            }
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000,
+            "description": "Clear, concise definition (English)"
+          },
+          "definition_urdu": {
+            "type": "string",
+            "description": "Urdu translation of definition (if applicable)"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Kinematics",
+              "Dynamics",
+              "Control",
+              "Motion Planning",
+              "Perception",
+              "Programming",
+              "Hardware",
+              "Standards",
+              "Mathematics",
+              "Other"
+            ],
+            "description": "Category of term"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.95,
+            "description": "Confidence in definition accuracy (0-1)"
+          },
+          "sources": {
+            "type": "array",
+            "description": "Sources for this definition",
+            "items": {
+              "type": "object",
+              "properties": {
+                "document_id": {
+                  "type": "string",
+                  "description": "RAG document ID"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Source document title"
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "page_number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "section": {
+                  "type": "string",
+                  "description": "Chapter or section name"
+                },
+                "publish_date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": ["document_id"]
+            }
+          },
+          "related_terms": {
+            "type": "array",
+            "description": "IDs of related glossary entries",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{3,50}$"
+            }
+          },
+          "chapters": {
+            "type": "array",
+            "description": "Chapter IDs where this term appears",
+            "items": {
+              "type": "string"
+            }
+          },
+          "latex_notation": {
+            "type": "string",
+            "description": "LaTeX representation (e.g., '\\\\theta_i', '\\\\mathbf{T}')"
+          },
+          "complexity": {
+            "type": "object",
+            "description": "Time/space complexity if applicable",
+            "properties": {
+              "time": {
+                "type": "string",
+                "description": "Time complexity (e.g., 'O(n log n)')"
+              },
+              "space": {
+                "type": "string",
+                "description": "Space complexity (e.g., 'O(n)')"
+              }
+            }
+          },
+          "examples": {
+            "type": "array",
+            "description": "Usage examples",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "notes": {
+            "type": "string",
+            "description": "Additional notes or warnings"
+          },
+          "deprecated": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether this term is deprecated"
+          },
+          "deprecated_replacement": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{3,50}$",
+            "description": "ID of replacement term if deprecated"
+          }
+        },
+        "required": [
+          "id",
+          "term",
+          "definition",
+          "category",
+          "sources"
+        ]
+      }
+    }
+  },
+  "required": ["glossary_metadata", "entries"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "glossary_metadata": {
+        "version": "1.0.0",
+        "language": "en",
+        "domain": "robotics",
+        "last_updated": "2025-12-15T00:00:00Z",
+        "total_entries": 2
+      },
+      "entries": [
+        {
+          "id": "dh_parameter",
+          "term": "Denavit-Hartenberg Parameter",
+          "term_urdu": "ڈی ایچ پیرامیٹر",
+          "aliases": [
+            "DH Parameter",
+            "DH notation",
+            "DH Convention"
+          ],
+          "definition": "A systematic method for assigning coordinate frames to robotic joints using four parameters (a, d, θ, α) to describe the geometric relationship between adjacent links.",
+          "definition_urdu": "روبوٹ کے جوڑ میں کوآرڈینیٹ فریم تفویض کرنے کا ایک منطقی طریقہ جو چار پیرامیٹرز استعمال کرتا ہے۔",
+          "category": "Kinematics",
+          "confidence": 0.95,
+          "sources": [
+            {
+              "document_id": "craig_intro_robotics",
+              "title": "Introduction to Robotics: Mechanics and Control",
+              "authors": ["John J. Craig"],
+              "page_number": 65,
+              "section": "Kinematics of Manipulators",
+              "publish_date": "2005-01-01"
+            }
+          ],
+          "related_terms": [
+            "forward_kinematics",
+            "inverse_kinematics",
+            "transformation_matrix"
+          ],
+          "chapters": [
+            "chapter_001_kinematics",
+            "chapter_003_link_analysis"
+          ],
+          "latex_notation": "a_i, d_i, \\theta_i, \\alpha_i",
+          "examples": [
+            "For a 2-DOF planar robot, the DH parameters define each joint's offset and angle relative to the previous joint."
+          ]
+        },
+        {
+          "id": "forward_kinematics",
+          "term": "Forward Kinematics",
+          "term_urdu": "فارورڈ کائنیمیٹکس",
+          "aliases": [
+            "Direct Kinematics",
+            "FK"
+          ],
+          "definition": "The computation of a robot's end-effector position and orientation given the joint angles, using the kinematic model and Denavit-Hartenberg parameters.",
+          "definition_urdu": "روبوٹ کے جوڑ کے زاویوں سے اختتام پذیر کی پوزیشن اور سمت کا حساب۔",
+          "category": "Kinematics",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "document_id": "siciliano_robotics_handbook",
+              "title": "Robotics: Modelling, Planning and Control",
+              "authors": ["Bruno Siciliano", "et al."],
+              "page_number": 45,
+              "section": "Kinematics",
+              "publish_date": "2009-01-01"
+            }
+          ],
+          "related_terms": [
+            "dh_parameter",
+            "inverse_kinematics",
+            "jacobian"
+          ],
+          "chapters": [
+            "chapter_001_kinematics"
+          ],
+          "complexity": {
+            "time": "O(n)",
+            "space": "O(n)"
+          },
+          "examples": [
+            "Given joint angles θ1=45° and θ2=30° for a 2-DOF robot, forward kinematics computes the x,y position of the end-effector."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "motion-planning-and-collision-avoidance",
+  "title": "Motion Planning and Collision Avoidance",
+  "description": "Learning Objectives",
+  "source": "@site/docs/02-motion-planning-and-collision-avoidance.md",
+  "sourceDirName": ".",
+  "slug": "/motion-planning-and-collision-avoidance",
+  "permalink": "/chapters/motion-planning-and-collision-avoidance",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "title": "Motion Planning and Collision Avoidance",
+    "topic": "Path Planning",
+    "difficulty": "intermediate",
+    "prerequisites": [
+      "Kinematics",
+      "Linear Algebra"
+    ],
+    "learning_objectives": [
+      "Understand RRT algorithm principles",
+      "Implement collision detection",
+      "Compute optimal paths in configuration space"
+    ],
+    "estimated_read_time": "15 minutes",
+    "keywords": [
+      "robotics",
+      "automation",
+      "control",
+      "AI"
+    ],
+    "content_types": [
+      "prose",
+      "table",
+      "code"
+    ],
+    "sources": [
+      "LaValle (2006)",
+      "LaValle (2006)"
+    ],
+    "last_updated": "2025-12-16T11:09:00.788930",
+    "quality_score": 88
+  },
+  "sidebar": "tutorialSidebar",
+  "previous": {
+    "title": "Introduction to Robot Kinematics",
+    "permalink": "/chapters/introduction-to-robot-kinematics"
+  },
+  "next": {
+    "title": "Sensor Technology and Fusion",
+    "permalink": "/chapters/sensor-technology-and-fusion"
+  }
+}

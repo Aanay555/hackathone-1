@@ -1,0 +1,487 @@
+openapi: 3.0.0
+info:
+  title: Textbook Generation Agent API
+  description: AI-native agent for generating robotics textbook chapters with deterministic citations and metadata
+  version: 1.0.0
+  contact:
+    name: AI Robotics Textbook Team
+servers:
+  - url: http://localhost:8000
+    description: Development server
+  - url: https://api.textbook-agent.local
+    description: Production server
+
+tags:
+  - name: Generation
+    description: Chapter generation endpoints
+  - name: Validation
+    description: Validation and consistency checking
+  - name: Glossary
+    description: Glossary management and lookup
+  - name: Refinement
+    description: Content refinement workflow
+
+paths:
+  /api/v1/generate-chapter:
+    post:
+      summary: Generate a textbook chapter from outline
+      tags:
+        - Generation
+      operationId: generateChapter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChapterOutline'
+      responses:
+        '200':
+          description: Chapter generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedChapter'
+        '400':
+          description: Invalid chapter outline
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Generation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/validate-markdown:
+    post:
+      summary: Validate markdown for Docusaurus compatibility
+      tags:
+        - Validation
+      operationId: validateMarkdown
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                markdown:
+                  type: string
+                  description: Markdown content to validate
+              required:
+                - markdown
+      responses:
+        '200':
+          description: Validation complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/check-glossary:
+    post:
+      summary: Check chapter glossary consistency
+      tags:
+        - Glossary
+      operationId: checkGlossary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                markdown:
+                  type: string
+                  description: Chapter markdown content
+              required:
+                - markdown
+      responses:
+        '200':
+          description: Glossary check complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlossaryCheckResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/refine-chapter:
+    post:
+      summary: Refine chapter based on feedback
+      tags:
+        - Refinement
+      operationId: refineChapter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefinementRequest'
+      responses:
+        '200':
+          description: Chapter refined successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedChapter'
+        '400':
+          description: Invalid refinement request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Refinement failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/generate-batch:
+    post:
+      summary: Generate multiple chapters in batch
+      tags:
+        - Generation
+      operationId: generateBatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chapters:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/ChapterOutline'
+                  minItems: 1
+                  maxItems: 20
+                progress_callback_url:
+                  type: string
+                  format: uri
+                  description: Optional webhook for progress updates
+              required:
+                - chapters
+      responses:
+        '202':
+          description: Batch job accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id:
+                    type: string
+                    description: Batch job ID for status tracking
+                  estimated_duration_seconds:
+                    type: integer
+        '400':
+          description: Invalid batch request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/batch/{jobId}/status:
+    get:
+      summary: Get batch job status
+      tags:
+        - Generation
+      operationId: getBatchStatus
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Job status retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [pending, processing, completed, failed]
+                  progress:
+                    type: object
+                    properties:
+                      completed:
+                        type: integer
+                      total:
+                        type: integer
+                      current_chapter:
+                        type: string
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/GeneratedChapter'
+                  errors:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ChapterOutline:
+      type: object
+      description: Input outline for chapter generation
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Chapter title
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionOutline'
+          minItems: 1
+          description: Ordered list of section outlines
+        target_audience:
+          type: string
+          enum: [students, engineers, researchers]
+          description: Target audience level
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Difficulty level
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: Required prior knowledge
+        estimated_read_time_minutes:
+          type: integer
+          minimum: 1
+          maximum: 240
+          description: Expected reading time
+      required:
+        - title
+        - sections
+        - difficulty
+
+    SectionOutline:
+      type: object
+      description: Outline for a single section
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        learning_objectives:
+          type: array
+          items:
+            type: string
+          minItems: 1
+        content_types:
+          type: array
+          items:
+            type: string
+            enum: [prose, code, diagram, table, callout]
+          description: Desired content types for this section
+        references:
+          type: array
+          items:
+            type: string
+          description: Document IDs or keywords to use for citation
+      required:
+        - title
+        - learning_objectives
+
+    GeneratedChapter:
+      type: object
+      description: Successfully generated chapter
+      properties:
+        id:
+          type: string
+          description: Unique chapter ID
+        title:
+          type: string
+        markdown:
+          type: string
+          description: Complete markdown content with front-matter
+        metadata:
+          $ref: '#/components/schemas/Metadata'
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+          description: All citations used in chapter
+        validation_result:
+          $ref: '#/components/schemas/ValidationResult'
+        glossary_check_result:
+          $ref: '#/components/schemas/GlossaryCheckResult'
+        hallucination_flags:
+          type: array
+          items:
+            type: string
+          description: Locations with [UNVERIFIED] or [HALLUCINATION_RISK] flags
+        generation_time_seconds:
+          type: number
+          description: Total generation time
+
+    Metadata:
+      type: object
+      description: YAML front-matter metadata
+      properties:
+        topic:
+          type: string
+        subtopic:
+          type: string
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        prerequisites:
+          type: array
+          items:
+            type: string
+        learning_objectives:
+          type: array
+          items:
+            type: string
+        estimated_read_time_minutes:
+          type: integer
+        keywords:
+          type: array
+          items:
+            type: string
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              document_id:
+                type: string
+              title:
+                type: string
+              page_number:
+                type: integer
+
+    Citation:
+      type: object
+      description: Reference to a source document/chunk
+      properties:
+        id:
+          type: string
+        document_id:
+          type: string
+          description: Source document ID in RAG
+        chunk_id:
+          type: string
+          description: Specific chunk within document
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Confidence score (0-1)
+        excerpt:
+          type: string
+          maxLength: 500
+          description: Quoted text from source
+        page_number:
+          type: integer
+        section:
+          type: string
+
+    ValidationResult:
+      type: object
+      description: Markdown validation results
+      properties:
+        is_valid:
+          type: boolean
+          description: Whether markdown is valid
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum: [missing_frontmatter, invalid_yaml, heading_mismatch, invalid_link, missing_image, invalid_code_fence]
+              line_number:
+                type: integer
+              message:
+                type: string
+        warnings:
+          type: array
+          items:
+            type: string
+            description: Non-blocking warnings
+
+    GlossaryCheckResult:
+      type: object
+      description: Glossary consistency check results
+      properties:
+        total_terms_found:
+          type: integer
+          description: Number of technical terms identified
+        matched_terms:
+          type: integer
+          description: Number matched to glossary
+        mismatches:
+          type: array
+          items:
+            type: object
+            properties:
+              term:
+                type: string
+              issue:
+                type: string
+                enum: [undefined, definition_mismatch, usage_differs]
+              message:
+                type: string
+
+    RefinementRequest:
+      type: object
+      description: Request to refine a generated chapter
+      properties:
+        chapter_id:
+          type: string
+          description: ID of chapter to refine
+        feedback:
+          type: string
+          minLength: 10
+          description: Author's refinement feedback (e.g., "Expand code examples by 50%")
+        targeted_sections:
+          type: array
+          items:
+            type: string
+          description: Optional list of section titles to target refinement
+      required:
+        - chapter_id
+        - feedback
+
+    ErrorResponse:
+      type: object
+      description: Error response from API
+      properties:
+        error:
+          type: string
+          description: Error code
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error details
+        request_id:
+          type: string
+          description: Request ID for debugging

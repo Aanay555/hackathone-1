@@ -1,0 +1,20 @@
+{
+  "dashboard": {
+    "title": "ڈیش بورڈ",
+    "welcome": "خوش آمدید",
+    "recentChapters": "حالیہ باب",
+    "mySessions": "میرے چیٹ سیشن",
+    "statistics": "شماریات",
+    "chaptersRead": "پڑھے گئے باب",
+    "sessionsActive": "فعال سیشن",
+    "translationsCompleted": "مکمل شدہ ترجمے",
+    "loading": "ڈیش بورڈ لوڈ ہو رہا ہے...",
+    "noSessions": "ابھی کوئی چیٹ سیشن نہیں ہے۔ شروع کرنے کے لیے کوئی باب پڑھنا شروع کریں!",
+    "createSession": "نیا سیشن بنائیں",
+    "viewChapters": "تمام باب دیکھیں",
+    "settings": "ترتیبات",
+    "profile": "پروفائل",
+    "preferences": "ترجیحات",
+    "security": "سیکیورٹی"
+  }
+}

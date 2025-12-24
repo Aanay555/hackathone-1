@@ -1,0 +1,78 @@
+{
+  "docusaurus-plugin-content-docs": {
+    "default": {
+      "path": "/chapters",
+      "versions": [
+        {
+          "name": "current",
+          "label": "Next",
+          "isLast": true,
+          "path": "/chapters",
+          "mainDocId": "intro",
+          "docs": [
+            {
+              "id": "artificial-intelligence-in-robotics",
+              "path": "/chapters/artificial-intelligence-in-robotics",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "chapters/artificial-intelligence-in-robotics",
+              "path": "/chapters/chapters/artificial-intelligence-in-robotics"
+            },
+            {
+              "id": "chapters/control-systems-for-robotic-manipulators",
+              "path": "/chapters/chapters/control-systems-for-robotic-manipulators"
+            },
+            {
+              "id": "chapters/introduction-to-robot-kinematics",
+              "path": "/chapters/chapters/introduction-to-robot-kinematics"
+            },
+            {
+              "id": "chapters/motion-planning-and-collision-avoidance",
+              "path": "/chapters/chapters/motion-planning-and-collision-avoidance"
+            },
+            {
+              "id": "chapters/sensor-technology-and-fusion",
+              "path": "/chapters/chapters/sensor-technology-and-fusion"
+            },
+            {
+              "id": "control-systems-for-robotic-manipulators",
+              "path": "/chapters/control-systems-for-robotic-manipulators",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "intro",
+              "path": "/chapters/intro",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "introduction-to-robot-kinematics",
+              "path": "/chapters/introduction-to-robot-kinematics",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "motion-planning-and-collision-avoidance",
+              "path": "/chapters/motion-planning-and-collision-avoidance",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "sensor-technology-and-fusion",
+              "path": "/chapters/sensor-technology-and-fusion",
+              "sidebar": "tutorialSidebar"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "tutorialSidebar": {
+              "link": {
+                "path": "/chapters/intro",
+                "label": "intro"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": true
+    }
+  }
+}

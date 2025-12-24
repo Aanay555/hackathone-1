@@ -1,0 +1,54 @@
+{
+  "id": "introduction-to-robot-kinematics",
+  "title": "Introduction to Robot Kinematics",
+  "description": "Learning Objectives",
+  "source": "@site/docs/01-introduction-to-robot-kinematics.md",
+  "sourceDirName": ".",
+  "slug": "/introduction-to-robot-kinematics",
+  "permalink": "/chapters/introduction-to-robot-kinematics",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "title": "Introduction to Robot Kinematics",
+    "topic": "Robot Kinematics",
+    "difficulty": "beginner",
+    "prerequisites": [
+      "Linear Algebra",
+      "Physics"
+    ],
+    "learning_objectives": [
+      "Understand the Denavit-Hartenberg convention",
+      "Compute forward kinematics using transformation matrices",
+      "Analyze joint workspace"
+    ],
+    "estimated_read_time": "15 minutes",
+    "keywords": [
+      "robotics",
+      "automation",
+      "control",
+      "AI"
+    ],
+    "content_types": [
+      "prose"
+    ],
+    "sources": [
+      "Siciliano, Sciavicco, Villani, Oriolo (2009)",
+      "Paul (1981)",
+      "Murray, Sastry, Sastry (1994)"
+    ],
+    "last_updated": "2025-12-16T11:09:00.783935",
+    "quality_score": 88
+  },
+  "sidebar": "tutorialSidebar",
+  "previous": {
+    "title": "Introduction",
+    "permalink": "/chapters/intro"
+  },
+  "next": {
+    "title": "Motion Planning and Collision Avoidance",
+    "permalink": "/chapters/motion-planning-and-collision-avoidance"
+  }
+}

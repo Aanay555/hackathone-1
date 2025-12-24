@@ -1,0 +1,20 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "recentChapters": "Recent Chapters",
+    "mySessions": "My Chat Sessions",
+    "statistics": "Statistics",
+    "chaptersRead": "Chapters Read",
+    "sessionsActive": "Active Sessions",
+    "translationsCompleted": "Translations Completed",
+    "loading": "Loading dashboard...",
+    "noSessions": "No chat sessions yet. Start reading a chapter to begin!",
+    "createSession": "Create New Session",
+    "viewChapters": "View All Chapters",
+    "settings": "Settings",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "security": "Security"
+  }
+}
